@@ -1,0 +1,50 @@
+spec: "1.1"
+devices:
+  siggen:
+    eom:
+      TCPIP INSTR:
+        q: "\n"
+        r: "\n"
+    error: "-113,\"Undefined header\""
+    dialogues:
+      - q: "*IDN?"
+        r: "SimCorp,SG-6000,SN0001,1.0.0"
+      - q: "*RST"
+      - q: "*OPC?"
+        r: "1"
+    properties:
+      frequency:
+        default: 1.0e9
+        getter:
+          q: "FREQ?"
+          r: "{:.6e}"
+        setter:
+          q: "FREQ {:e}"
+        specs:
+          min: 9.0e3
+          max: 6.0e9
+          type: float
+      power:
+        default: -30.0
+        getter:
+          q: "POW?"
+          r: "{:.2f}"
+        setter:
+          q: "POW {:f}"
+        specs:
+          min: -120
+          max: 20
+          type: float
+      output:
+        default: 0
+        getter:
+          q: "OUTP?"
+          r: "{:d}"
+        setter:
+          q: "OUTP {:d}"
+        specs:
+          valid: [0, 1]
+          type: int
+resources:
+  TCPIP0::192.168.1.50::inst0::INSTR:
+    device: siggen
