@@ -1,10 +1,11 @@
-import sys
 import pyvisa
-
+from pyvisa.errors import VisaIOError
+from pyvisa.constants import StatusCode
 
 rm = pyvisa.ResourceManager('siggen.yaml@sim')
-with rm.open_resource(rm.list_resources()[0]) as inst:
 
+with rm.open_resource("TCPIP0::192.168.1.50::inst0::INSTR") as inst:
+    inst.timeout = 2000
     inst.read_termination = "\n"
     inst.write_termination = "\n"
 
@@ -29,8 +30,10 @@ with rm.open_resource(rm.list_resources()[0]) as inst:
     print(inst.read())
     
     try:
-        print(inst.read())
-    except:
-        print("No data in the buffer")
+        inst.read()
+    except VisaIOError as e:
+        if e.error_code != StatusCode.error_timeout:
+            raise
+        print(f"Timeout after {inst.timeout} ms, No data in the buffer")
     
     print(inst.query("*IDN?"))
