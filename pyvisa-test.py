@@ -14,7 +14,7 @@ with rm.open_resource("TCPIP0::192.168.1.50::inst0::INSTR") as inst:
     print(inst.query("POW?"))
     print(inst.query("OUTP?"))
     
-    inst.write("FREQ 2400000000")
+    inst.write("FREQ 2.4e9")
     inst.write("POW -50")
     print(inst.query("FREQ?"))
     print(inst.query("POW?"))
